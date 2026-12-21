@@ -78,7 +78,7 @@ for (var f = 0; f < filterBtns.length; f++) {
 // is the only step needed each time a new video goes live.
 const videos = [
   { id: '_W0rEDUKLnM', title: 'COMPANY WEBSITE LAUNCH' },
-  { id: '', title: 'Add your second video ID in script.js' },
+  { id: 'https://streamable.com/j3k21k', title: 'CRAD ADMIN DASHBOARD' },
   { id: '', title: 'Add your third video ID in script.js' }
 ];
 
