@@ -76,34 +76,84 @@ for (var f = 0; f < filterBtns.length; f++) {
 // empty string for a placeholder slot until a video is ready.
 // The thumbnail and link are built automatically, so updating this list
 // is the only step needed each time a new video goes live.
+
+// ---------- Videos ----------
+// Supported platforms: YouTube and Streamable
 const videos = [
-  { id: '_W0rEDUKLnM', title: 'COMPANY WEBSITE LAUNCH' },
-  { id: 'https://streamable.com/j3k21k', title: 'CRAD ADMIN DASHBOARD' },
-  { id: '', title: 'Add your third video ID in script.js' }
+  {
+    platform: 'youtube',
+    id: '_W0rEDUKLnM',
+    title: 'COMPANY WEBSITE LAUNCH'
+  },
+  {
+    platform: 'streamable',
+    id: 'j3k21k',
+    title: 'CRAD ADMIN DASHBOARD'
+  },
+  {
+    platform: 'youtube',
+    id: '',
+    title: 'Coming Soon'
+  }
 ];
 
 var videoGrid = document.getElementById('videoGrid');
+
 if (videoGrid) {
   var html = '';
+
   for (var i = 0; i < videos.length; i++) {
     var video = videos[i];
+
     if (!video.id) {
-      html += '<div class="video-card video-card--empty">' +
-        '<div class="video-thumb"><img src="assets/kome_stk.png" alt="Video coming soon"></div>' +
-        '<h3>' + video.title + '</h3>' +
+      html +=
+        '<div class="video-card video-card--empty">' +
+          '<div class="video-thumb">' +
+            '<img src="assets/kome_stk.png" alt="Video coming soon">' +
+          '</div>' +
+          '<h3>' + video.title + '</h3>' +
         '</div>';
-    } else {
-      html += '<a class="video-card" href="https://www.youtube.com/watch?v=' + video.id + '" target="_blank" rel="noopener">' +
-        '<div class="video-thumb">' +
-        '<img src="https://img.youtube.com/vi/' + video.id + '/hqdefault.jpg" alt="' + video.title + '">' +
-        '<span class="video-play"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M4 2.5v11l10-5.5-10-5.5Z"/></svg></span>' +
-        '</div>' +
-        '<h3>' + video.title + '</h3>' +
+      continue;
+    }
+
+    if (video.platform === 'streamable') {
+      html +=
+        '<div class="video-card">' +
+          '<div class="video-thumb">' +
+            '<iframe ' +
+              'src="https://streamable.com/e/' + encodeURIComponent(video.id) + '" ' +
+              'title="' + video.title + '" ' +
+              'frameborder="0" ' +
+              'allowfullscreen ' +
+              'loading="lazy">' +
+            '</iframe>' +
+          '</div>' +
+          '<h3>' + video.title + '</h3>' +
+        '</div>';
+
+    } else if (video.platform === 'youtube') {
+      html +=
+        '<a class="video-card" ' +
+          'href="https://www.youtube.com/watch?v=' + encodeURIComponent(video.id) + '" ' +
+          'target="_blank" rel="noopener">' +
+          '<div class="video-thumb">' +
+            '<img src="https://img.youtube.com/vi/' +
+              encodeURIComponent(video.id) +
+              '/hqdefault.jpg" alt="' + video.title + '">' +
+            '<span class="video-play">' +
+              '<svg width="16" height="16" viewBox="0 0 16 16" fill="#fff">' +
+                '<path d="M4 2.5v11l10-5.5-10-5.5Z"/>' +
+              '</svg>' +
+            '</span>' +
+          '</div>' +
+          '<h3>' + video.title + '</h3>' +
         '</a>';
     }
   }
+
   videoGrid.innerHTML = html;
 }
+
 })();
 
 // ---------- Screenshot viewers + lightbox ----------
